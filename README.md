@@ -33,28 +33,33 @@ src/
 The project is organized in 5 phases, with each phase building upon the previous:
 
 ### Phase 1: Foundation (No Dependencies)
+
 - **Validator** - Validation utilities
 - **StringUtils** - String manipulation utilities
 - **Identifiable** - Interface for identifiable objects
 - **Displayable** - Interface for displayable objects
 
 ### Phase 2: Domain Models (Depends on Phase 1)
+
 - **BaseEntity** → Identifiable, Displayable, Validator, StringUtils
 - **User** → BaseEntity, Validator
 - **Product** → BaseEntity, Validator, StringUtils
 - **Order** → BaseEntity, User, Product, Validator
 
 ### Phase 3: Service Layer (Depends on Phase 1 & 2)
+
 - **UserService** → User, Validator
 - **ProductService** → Product, Validator, StringUtils
 - **OrderService** → Order, User, Product, UserService, ProductService, Validator
 
 ### Phase 4: Controller Layer (Depends on Phase 1, 2 & 3)
+
 - **UserController** → User, UserService, Validator, StringUtils
 - **ProductController** → Product, ProductService, Validator, StringUtils
 - **OrderController** → Order, OrderService, UserService, ProductService, Validator
 
 ### Phase 5: Application Entry (Depends on All Phases)
+
 - **Application** → All Controllers
 
 ## Java Concepts Demonstrated
@@ -84,6 +89,7 @@ The project is organized in 5 phases, with each phase building upon the previous
 ## Git Commits
 
 Each phase has been committed separately for clear tracking:
+
 1. Phase 1: Foundational utility classes and interfaces
 2. Phase 2: Domain models with dependencies on Phase 1
 3. Phase 3: Service layer with dependencies on models
@@ -103,6 +109,7 @@ java -cp bin Application
 ## Use Cases for Testing
 
 This repository is ideal for testing:
+
 - Dependency graph generation
 - Circular dependency detection
 - Layer violation detection

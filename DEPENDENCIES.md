@@ -50,13 +50,13 @@ Application
 
 ## Layer Dependency Summary
 
-| Layer | Depends On | Files |
-|-------|------------|-------|
-| **Layer 0: Foundation** | None | Validator, StringUtils, Identifiable, Displayable |
-| **Layer 1: Models** | Layer 0 | BaseEntity, User, Product, Order |
-| **Layer 2: Services** | Layers 0-1 | UserService, ProductService, OrderService |
+| Layer                    | Depends On | Files                                              |
+| ------------------------ | ---------- | -------------------------------------------------- |
+| **Layer 0: Foundation**  | None       | Validator, StringUtils, Identifiable, Displayable  |
+| **Layer 1: Models**      | Layer 0    | BaseEntity, User, Product, Order                   |
+| **Layer 2: Services**    | Layers 0-1 | UserService, ProductService, OrderService          |
 | **Layer 3: Controllers** | Layers 0-2 | UserController, ProductController, OrderController |
-| **Layer 4: Application** | All Layers | Application |
+| **Layer 4: Application** | All Layers | Application                                        |
 
 ## Dependency Statistics
 
@@ -81,6 +81,7 @@ Application
 ## Dependency Patterns
 
 ### Most Depended Upon Classes
+
 1. **Validator** - Used by 11 files
 2. **BaseEntity** - Used by 3 model classes
 3. **StringUtils** - Used by 6 files

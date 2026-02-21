@@ -13,88 +13,88 @@ import java.util.List;
  * Dependencies: Product, Validator, StringUtils
  */
 public class ProductService {
-    
-    private Map<String, Product> productDatabase;
-    private static ProductService instance;
-    
-    private ProductService() {
-        this.productDatabase = new HashMap<>();
+
+  private Map<String, Product> productDatabase;
+  private static ProductService instance;
+
+  private ProductService() {
+    this.productDatabase = new HashMap<>();
+  }
+
+  public static ProductService getInstance() {
+    if (instance == null) {
+      instance = new ProductService();
     }
-    
-    public static ProductService getInstance() {
-        if (instance == null) {
-            instance = new ProductService();
-        }
-        return instance;
+    return instance;
+  }
+
+  public Product createProduct(String id, String name, double price) {
+    if (Validator.isNullOrEmpty(id)) {
+      throw new IllegalArgumentException("Product ID cannot be null or empty");
     }
-    
-    public Product createProduct(String id, String name, double price) {
-        if (Validator.isNullOrEmpty(id)) {
-            throw new IllegalArgumentException("Product ID cannot be null or empty");
-        }
-        
-        if (productDatabase.containsKey(id)) {
-            throw new IllegalArgumentException("Product with ID " + id + " already exists");
-        }
-        
-        Product product = new Product(id, name, price);
-        productDatabase.put(id, product);
-        return product;
+
+    if (productDatabase.containsKey(id)) {
+      throw new IllegalArgumentException("Product with ID " + id + " already exists");
     }
-    
-    public Product getProductById(String id) {
-        if (Validator.isNullOrEmpty(id)) {
-            return null;
-        }
-        return productDatabase.get(id);
+
+    Product product = new Product(id, name, price);
+    productDatabase.put(id, product);
+    return product;
+  }
+
+  public Product getProductById(String id) {
+    if (Validator.isNullOrEmpty(id)) {
+      return null;
     }
-    
-    public List<Product> getAllProducts() {
-        return new ArrayList<>(productDatabase.values());
+    return productDatabase.get(id);
+  }
+
+  public List<Product> getAllProducts() {
+    return new ArrayList<>(productDatabase.values());
+  }
+
+  public List<Product> getProductsByCategory(String category) {
+    List<Product> result = new ArrayList<>();
+    String normalizedCategory = StringUtils.capitalize(category);
+
+    for (Product product : productDatabase.values()) {
+      if (product.getCategory() != null &&
+          product.getCategory().equals(normalizedCategory)) {
+        result.add(product);
+      }
     }
-    
-    public List<Product> getProductsByCategory(String category) {
-        List<Product> result = new ArrayList<>();
-        String normalizedCategory = StringUtils.capitalize(category);
-        
-        for (Product product : productDatabase.values()) {
-            if (product.getCategory() != null && 
-                product.getCategory().equals(normalizedCategory)) {
-                result.add(product);
-            }
-        }
-        return result;
+    return result;
+  }
+
+  public List<Product> getInStockProducts() {
+    List<Product> result = new ArrayList<>();
+    for (Product product : productDatabase.values()) {
+      if (product.isInStock()) {
+        result.add(product);
+      }
     }
-    
-    public List<Product> getInStockProducts() {
-        List<Product> result = new ArrayList<>();
-        for (Product product : productDatabase.values()) {
-            if (product.isInStock()) {
-                result.add(product);
-            }
-        }
-        return result;
+    return result;
+  }
+
+  public boolean updateStock(String productId, int quantity) {
+    Product product = getProductById(productId);
+    if (Validator.isNull(product)) {
+      return false;
     }
-    
-    public boolean updateStock(String productId, int quantity) {
-        Product product = getProductById(productId);
-        if (Validator.isNull(product)) {
-            return false;
-        }
-        
-        product.setQuantity(quantity);
-        return true;
+
+    product.setQuantity(quantity);
+    return true;
+  }
+
+  public boolean deleteProduct(String id) {
+    if (Validator.isNullOrEmpty(id)) {
+      return false;
     }
-    
-    public boolean deleteProduct(String id) {
-        if (Validator.isNullOrEmpty(id)) {
-            return false;
-        }
-        
-        return productDatabase.remove(id) != null;
-    }
-    
-    public int getProductCount() {
-        return productDatabase.size();
-    }
+
+    return productDatabase.remove(id) != null;
+  }
+
+  public int getProductCount() {
+    return productDatabase.size();
+  }
 }

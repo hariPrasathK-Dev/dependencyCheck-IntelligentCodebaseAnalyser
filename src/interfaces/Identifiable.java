@@ -5,14 +5,14 @@ package interfaces;
  * No dependencies - foundational interface
  */
 public interface Identifiable {
-    
-    /**
-     * Gets the unique identifier
-     */
-    String getId();
-    
-    /**
-     * Sets the unique identifier
-     */
-    void setId(String id);
+
+  /**
+   * Gets the unique identifier
+   */
+  String getId();
+
+  /**
+   * Sets the unique identifier
+   */
+  void setId(String id);
 }
